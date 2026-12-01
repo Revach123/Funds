@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T20:17:05.954115+00:00",
+ "generated_at": "2026-12-01T23:53:55.843530+00:00",
  "newest_period": "2026-09",
  "groups": {
   "bonds": {
@@ -107,5 +107,6 @@
   "tshua": 17,
   "dvir": 136
  },
- "us_etf_list_loaded": true
+ "us_etf_list_loaded": true,
+ "sec_map_loaded": true
 }

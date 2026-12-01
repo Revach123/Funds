@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T20:16:57.610016+00:00",
+  "generated_at": "2026-12-01T23:53:44.760408+00:00",
   "newest_period": "2026-09",
   "asset_types": [
     "8",
@@ -112,8 +112,8 @@
     "ada_ever:לא": 1913,
     "company_heter:אין": 1432,
     "company_heter:בעלות גוי": 3,
-    "company_heter:כללי": 177,
-    "company_heter:פרטי": 741,
+    "company_heter:כללי": 180,
+    "company_heter:פרטי": 738,
     "has_solution:?": 1259,
     "has_solution:כן": 828,
     "has_solution:לא": 266,
