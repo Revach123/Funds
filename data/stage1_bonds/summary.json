@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-12-01T10:33:48.019319+00:00",
+  "newest_period": "2026-09",
+  "asset_types": [
+    "8",
+    "9",
+    "10",
+    "11",
+    "102",
+    "104",
+    "109",
+    "110"
+  ],
+  "papers": 2368,
+  "reports_used": [
+    {
+      "company": "איביאי קרנות נאמנות",
+      "period": "2026-08",
+      "report_id": 1772884
+    },
+    {
+      "company": "איילון",
+      "period": "2026-09",
+      "report_id": 1776289
+    },
+    {
+      "company": "אילים קרנות",
+      "period": "2026-09",
+      "report_id": 1775463
+    },
+    {
+      "company": "אלטשולר-שחם קרנות",
+      "period": "2026-09",
+      "report_id": 1776165
+    },
+    {
+      "company": "אנליסט",
+      "period": "2026-09",
+      "report_id": 1775915
+    },
+    {
+      "company": "ברק",
+      "period": "2026-09",
+      "report_id": 1775585
+    },
+    {
+      "company": "הראל",
+      "period": "2026-09",
+      "report_id": 1776322
+    },
+    {
+      "company": "ילין לפידות",
+      "period": "2026-09",
+      "report_id": 1776291
+    },
+    {
+      "company": "מגדל",
+      "period": "2026-09",
+      "report_id": 1775829
+    },
+    {
+      "company": "מור קרנות",
+      "period": "2026-09",
+      "report_id": 1776295
+    },
+    {
+      "company": "מיטב קרנות נאמנות",
+      "period": "2026-08",
+      "report_id": 1772830
+    },
+    {
+      "company": "סיגמא",
+      "period": "2026-09",
+      "report_id": 1775582
+    },
+    {
+      "company": "פורסט",
+      "period": "2026-09",
+      "report_id": 1775600
+    },
+    {
+      "company": "קסם",
+      "period": "2026-09",
+      "report_id": 1776302
+    },
+    {
+      "company": "תמיר פישמן",
+      "period": "2026-09",
+      "report_id": 1775238
+    }
+  ],
+  "companies_skipped_stale": [
+    {
+      "company": "איביאי ניהול קרנות",
+      "latest_period": "2024-06"
+    },
+    {
+      "company": "אפסילון",
+      "latest_period": "2023-02"
+    },
+    {
+      "company": "מודלים",
+      "latest_period": "2020-11"
+    },
+    {
+      "company": "רוטשילד",
+      "latest_period": "2022-12"
+    }
+  ],
+  "counts": {
+    "ada_ever:כן": 444,
+    "ada_ever:לא": 1924,
+    "company_heter:אין": 1436,
+    "company_heter:בעלות גוי": 3,
+    "company_heter:כללי": 179,
+    "company_heter:פרטי": 750,
+    "has_solution:?": 1263,
+    "has_solution:כן": 838,
+    "has_solution:לא": 267,
+    "match:not_in_securities_list": 1263,
+    "match:site_table": 1105
+  },
+  "funds_in_reports": 1536,
+  "funds_marked": {
+    "ada": 147,
+    "glatt": 40,
+    "dvir": 95,
+    "tshua": 2
+  },
+  "funds_not_in_site": 2
+}
