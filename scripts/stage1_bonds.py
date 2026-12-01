@@ -80,11 +80,11 @@ KASHRUT_RULES = {
              "grades": {"A": 'קיים הת"ע (פרטי/כללי) או מופיע/הופיע ברשימת עדה'}},
 }
 # קרנות מוחזקות (ETF / קרנות ישראליות): אילו כשרויות מותר שהקרן המוחזקת תהיה מסומנת בהן (held_ok),
-# והאם ETF (שלא מסומן בכשרות) מותר (etf_ok). דביר - לא הוגדר, נשאר כמו קודם (אותה כשרות, בלי ETF).
+# והאם ETF (שלא מסומן בכשרות) מותר (etf_ok). דביר - כל קרן כשרה + ETF.
 KASHRUT_RULES["glatt"].update(held_ok=["glatt"], etf_ok=False)
 KASHRUT_RULES["ada"].update(held_ok=["glatt", "ada"], etf_ok=True)
 KASHRUT_RULES["tshua"].update(held_ok=["glatt", "ada", "tshua"], etf_ok=True)
-KASHRUT_RULES["dvir"].update(held_ok=["dvir"], etf_ok=False)
+KASHRUT_RULES["dvir"].update(held_ok=["glatt", "ada", "tshua", "dvir"], etf_ok=True)   # כל קרן כשרה, כולל ETF
 HETER_OK = {"פרטי", "כללי"}
 
 
