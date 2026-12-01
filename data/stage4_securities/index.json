@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T11:12:05.033708+00:00",
+ "generated_at": "2026-12-01T11:15:29.421295+00:00",
  "newest_period": "2026-09",
  "groups": {
   "bonds": {
@@ -93,9 +93,12 @@
     "A": "קיים הת\"ע (פרטי/כללי) או מופיע/הופיע ברשימת עדה"
    },
    "held_ok": [
+    "glatt",
+    "ada",
+    "tshua",
     "dvir"
    ],
-   "etf_ok": false
+   "etf_ok": true
   }
  },
  "funds_by_kashrut": {
