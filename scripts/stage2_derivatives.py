@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-stage2_derivatives.py — שלב 2 בפייפליין: אופציות וחוזים עתידיים בקרנות.
+stage2_derivatives.py — שלב 2 בפייפליין: מניות, אג"ח מדינה, אופציות וחוזים עתידיים בקרנות.
 
 רץ אחרי stage1_bonds.py (אותו workflow: .github/workflows/stage1-bonds.yml), על אותם דוחות
 קנוניים אחרונים. לכל קרן: האם מחזיקה אופציות / חוזים עתידיים, ובאיזה סיווג נכס-בסיס.
@@ -41,6 +41,31 @@ FUTURE_TYPES = {"16": "אחר", "33": "מניות", "34": 'אג"ח', "35": "סח
 # מניות (חשיפה ישירה): 1 מניה, 3 יחידת השתתפות, 4 יחידת מו"פ, 52 ני"ע של חברה ישראלית
 # למו"פ שאינו רשום למסחר. (53 = סך השקעות במו"פ - שורת סיכום, לא נייר - לא נכלל.)
 STOCK_TYPES = {"1": "מניה", "3": "יחידת השתתפות", "4": 'יחידת מו"פ', "52": 'ני"ע מו"פ (לא רשום)'}
+
+# אג"ח מדינה: 12 אג"ח מדינה, 13 מלווה קצר מועד (מק"מ), 19 אג"ח מדינה חוץ / ארגון בינ"ל.
+# תת-סוג לפי שם הנייר (אין שדה סוג בדוח): שחר = שקלית, גליל = צמודה, גילון = משתנה.
+GOV_TYPES = {"12", "13", "19"}
+
+
+def classify_gov(code, name):
+    n = (name or "").strip()
+    if code == "13":
+        return 'מק"מ / מלווה קצר מועד'
+    if code == "19":
+        u = n.upper()
+        if "TREAS" in u or u.startswith("T ") or "TSY" in u:
+            return 'ממשלת ארה"ב (חוץ)'
+        return "ממשלה/ארגון חוץ - אחר"
+    if "שקלי" in n:
+        return "שחר (שקלית)"
+    if "צמוד" in n:
+        return "גליל (צמודה)"
+    if "משתנה" in n:
+        return "גילון (משתנה)"
+    if "גלובל" in n or "STATE OF ISRAEL" in n.upper():
+        return "גלובלית (ישראל, מט\"ח)"
+    return "חוץ / אחר" if re.search(r"[A-Za-z]{3}", n) else "אחר"
+
 
 CLS_STOCK, CLS_INDEX, CLS_FX = "מניות", "מדד/ETF", 'מט"ח'
 CLS_BOND, CLS_COMM, CLS_OTHER = 'אג"ח', "סחורות", "אחר"
@@ -120,6 +145,7 @@ def main():
     files = s1.index_report_files()
 
     positions = []
+    gov = defaultdict(lambda: defaultdict(lambda: {"n": 0, "value": 0.0, "pct": 0.0}))
     stocks = defaultdict(lambda: defaultdict(lambda: {"n": 0, "value": 0.0, "pct": 0.0}))
     for company, (period, rid) in sorted(best.items()):
         if s1.months_between(period, newest) > s1.MAX_STALE_MONTHS:
@@ -133,6 +159,12 @@ def main():
         i_qty = c.index("כמות")
         for r in rep["rows"]:
             code = r[i_type]
+            if code in GOV_TYPES:
+                g = gov[r[i_fund]][classify_gov(code, r[i_name])]
+                g["n"] += 1
+                g["value"] += s1.to_float(r[i_val])
+                g["pct"] += s1.to_float(r[i_pct])
+                continue
             if code in STOCK_TYPES:
                 st = stocks[r[i_fund]][code]
                 st["n"] += 1
@@ -194,12 +226,15 @@ def main():
         d = per_fund.get(fid, {"options": {}, "futures": {}, "by_type": {},
                                "opt_total": new_slot(), "fut_total": new_slot()})
         sk = stocks.get(fid, {})
+        gv = gov.get(fid, {})
         fund_rows.append({
             "id": fid, "name": meta.get("name") or fname, "manager": meta.get("manager") or company,
             "kind": meta.get("kind", ""),
             "marks": [k for k in s1.KASHRUT_RULES if (meta.get("marks") or {}).get(k)],
             "stocks": {c: {"name": STOCK_TYPES[c], **rnd(v)} for c, v in sk.items()},
             "stocks_total": rnd({k: sum(v[k] for v in sk.values()) for k in ("n", "value", "pct")}) if sk else rnd(new_slot()),
+            "gov": {k: rnd(v) for k, v in gv.items()},
+            "gov_total": rnd({k: sum(v[k] for v in gv.values()) for k in ("n", "value", "pct")}) if gv else rnd(new_slot()),
             "options": {k: rnd(v) for k, v in d["options"].items()},
             "futures": {k: rnd(v) for k, v in d["futures"].items()},
             "by_type": {k: rnd(v) for k, v in d["by_type"].items()},
@@ -223,6 +258,7 @@ def main():
         "funds_total": len(fund_rows),
         "funds_with_options": sum(1 for r in fund_rows if r["has_options"]),
         "funds_with_futures": sum(1 for r in fund_rows if r["has_futures"]),
+        "funds_with_gov": sum(1 for r in fund_rows if r["gov"]),
         "funds_with_stocks": sum(1 for r in fund_rows if r["stocks"]),
         "positions_by_class": dict(sorted(by_cls.items())),
         "us_etf_list_loaded": etf_ok,
