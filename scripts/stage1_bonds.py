@@ -45,6 +45,9 @@ try:
 except ImportError:
     requests = None
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from k203_asset_types import ASSET_TYPE_NAMES  # noqa: E402
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORTS_DIR = os.path.join(REPO_ROOT, "reports")
 CANONICAL_PATH = os.path.join(REPO_ROOT, "state", "canonical_by_period.json")
@@ -54,14 +57,8 @@ REVACH_BASE_URL = (os.environ.get("REVACH_BASE_URL") or "https://revach.pages.de
 MAX_STALE_MONTHS = int(os.environ.get("MAX_STALE_MONTHS") or 2)
 
 # סוגי נכס בדוח ק203: 10 = אג"ח קונצרני (בסיס), והרשימה שהוגדרה לשלב 1.
-# 9 (אג"ח להמרה) ו-12/13 (ממשלתי) מחוץ לטווח - לשינוי: עורכים כאן בלבד.
-BOND_ASSET_TYPES = {"8", "10", "11", "102", "104", "109", "110"}
-ASSET_TYPE_NAMES = {
-    "8": "סוג נכס 8", "10": 'אג"ח קונצרני', "11": 'ני"ע מסחריים',
-    "102": "סוג נכס 102 (נעמ)", "104": "סוג נכס 104 (נעמ)",
-    "109": "סוג נכס 109 (נעמ)", "110": "סוג נכס 110",
-}
-
+# 12/13 (ממשלתי) מחוץ לטווח - לשינוי: עורכים כאן בלבד. שמות הקודים: k203_asset_types.py
+BOND_ASSET_TYPES = {"8", "9", "10", "11", "102", "104", "109", "110"}
 REVACH_FILES = {
     "site": "securities/site_table.json",
     "ada": "securities/ada_bonds_history.json",
@@ -211,7 +208,7 @@ def main():
             "isin": (row or {}).get("isin", ""),
             "name": p["name"],
             "asset_types": ",".join(sorted(p["asset_types"], key=int)),
-            "asset_type_names": " / ".join(ASSET_TYPE_NAMES[t] for t in sorted(p["asset_types"], key=int)),
+            "asset_type_names": " / ".join(ASSET_TYPE_NAMES.get(t, t) for t in sorted(p["asset_types"], key=int)),
             "security_type": sec_type,
             "company_name": company_name,
             "corporate_no": corp,
