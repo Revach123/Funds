@@ -55,7 +55,64 @@ DETAIL_COLS = ["TICKER", "מחיר", "סוג מחיר", "מקום מסחר", "ש
                "דרגת אגח", "קוד מדרגת", "לפי מדיניות", "תאריך דוח", "סוג מזהה"]
 
 
+UCITS_PREFIX = {"IE", "LU", "DE", "FR", "NL", "GB", "CH", "SE", "FI", "DK", "NO", "ES", "IT", "AT", "BE"}
+
+
+def load_sec_map():
+    """ISIN -> סיווג הקרן לפי SEC (revach/data/funds_us: fund_class.json + fund_series.json, מ-s1-s5 של
+    pipeline הקרנות האמריקאיות): structure (OEF / UIT / Closed-End), vehicle (ETF / MUTUAL_FUND /
+    ETP_NON_1940 / ETN / CLOSED_END_FUND / ...), style, is_index. מטמון בקובץ זמני (העבודה בריצת build_periods
+    רצה כמה פעמים באותו job ואין סיבה למשוך 28MB בכל פעם)."""
+    cache = os.path.join(os.environ.get("TMPDIR") or "/tmp", "sec_isin_map.json")
+    if os.path.exists(cache):
+        with open(cache, encoding="utf-8") as f:
+            return json.load(f), True
+    try:
+        def get(name):
+            if s1.REVACH_DATA_DIR:
+                with open(os.path.join(s1.REVACH_DATA_DIR, "funds_us", name), encoding="utf-8") as f:
+                    return json.load(f)
+            r = s1.requests.get(s1.REVACH_BASE_URL + "/funds_us/" + name, timeout=300, headers={"user-agent": "Mozilla/5.0"})
+            r.raise_for_status()
+            return r.json()
+        classes, series = get("fund_class.json"), get("fund_series.json")
+        m = {}
+        for c in classes.values():
+            isin = c.get("isin")
+            if not isin:
+                continue
+            ser = series.get(c.get("fund_key")) or {}
+            ent = {"structure": ser.get("structure"), "vehicle": ser.get("vehicle"), "style": ser.get("style"),
+                   "is_index": ser.get("is_index"), "is_etf": ser.get("is_etf"), "segment": ser.get("segment"),
+                   "fund_name": ser.get("name") or c.get("name"), "ticker": c.get("ticker"),
+                   "fund_key": c.get("fund_key"), "source": "SEC"}
+            if isin not in m or (c.get("listed") and not m[isin].get("_listed")):
+                ent["_listed"] = bool(c.get("listed"))
+                m[isin] = ent
+        for ent in m.values():
+            ent.pop("_listed", None)
+        with open(cache, "w", encoding="utf-8") as f:
+            json.dump(m, f, ensure_ascii=False, separators=(",", ":"))
+        return m, True
+    except Exception as e:  # noqa: BLE001
+        s1.log(f"אזהרה: טעינת סיווג SEC נכשלה ({e}) - ללא סיווג UIT/OEF/MUTUAL")
+        return {}, False
+
+
+def classify_us(ident, sec_map):
+    """סיווג קרן חוץ לפי ISIN: SEC (קרנות אמריקאיות) / UCITS לפי קידומת / לא ידוע."""
+    if ident in sec_map:
+        return dict(sec_map[ident])
+    pre = ident[:2]
+    if pre == "US" or pre == "CA":
+        return {"structure": None, "vehicle": None, "source": "לא נמצא ב-SEC"}
+    if pre in UCITS_PREFIX:
+        return {"structure": "UCITS", "vehicle": None, "source": "קידומת ISIN (אירופה)"}
+    return {"structure": None, "vehicle": None, "source": "חוץ - לא ידוע"}
+
+
 def main():
+    sec_map, sec_ok = load_sec_map()
     etf_tickers, etf_ok = s2.load_etf_tickers()
     site_funds = s1.load_site_funds()
     by_isin = {m["isin"]: m for m in site_funds.values() if m.get("isin")}
@@ -131,6 +188,8 @@ def main():
                                 "class1": meta["class1"], "class2": meta["class2"], "branch": meta["branch"],
                                 "marks": [k for k in s1.KASHRUT_RULES if meta["marks"].get(k)]}
                                if meta else {"found": False, "marks": []})
+            if grp in ("etf", "ilfunds") and sec["d"].get("סוג מזהה") == "2" and sec["id"]:
+                sec["us"] = classify_us(sec["id"], sec_map)
             rows.append(sec)
         rows.sort(key=lambda x: -x["agg"].get("all", [0, 0, 0])[1])
         with open(os.path.join(OUT_DIR, f"{grp}.json"), "w", encoding="utf-8") as f:
@@ -142,7 +201,7 @@ def main():
                    "rules": {k: {"label": v["label"], "grades": v["grades"], "held_ok": v["held_ok"], "etf_ok": v["etf_ok"]}
                   for k, v in s1.KASHRUT_RULES.items()},
                    "funds_by_kashrut": {k: sum(1 for m in site_funds.values() if m["marks"].get(k)) for k in s1.KASHRUT_RULES},
-                   "us_etf_list_loaded": etf_ok}, f, ensure_ascii=False, indent=1)
+                   "us_etf_list_loaded": etf_ok, "sec_map_loaded": sec_ok}, f, ensure_ascii=False, indent=1)
     s1.log(json.dumps(index, ensure_ascii=False))
 
 
