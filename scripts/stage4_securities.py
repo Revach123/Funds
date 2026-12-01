@@ -40,7 +40,14 @@ GROUPS = {
     "ilfunds": {"label": "קרנות ישראליות", "codes": set(s3.GROUPS["ilfunds"]["types"])},
     "options": {"label": "אופציות", "codes": {"6", "7", "14", "15"}},
     "futures": {"label": "חוזים עתידיים", "codes": set(s2.FUTURE_TYPES)},
+    # שאר סוגי הנכס (שורות 2xx-4xx בדוח הן נתוני קרן/התחייבויות, לא ניירות - לא נכללות; 53 = שורת סיכום)
+    "swaps": {"label": "עסקאות החלף", "codes": {"42", "45", "47", "49", "54", "55"}},
+    "fxspot": {"label": 'אקדמה וספוט מט"ח', "codes": {"38", "56"}},
+    "deposits": {"label": "פיקדונות", "codes": {"100", "101", "103", "105"}},
+    "collateral": {"label": "בטחונות וריפו", "codes": {"111", "112"}},
+    "other": {"label": "לא נסחרים ואחר", "codes": {"5", "22", "24", "57", "58", "99"}},
 }
+GROUPS["ilfunds"]["codes"] -= {"54", "55"}      # החלפה בקרן כשרה/מקבילה - מוצגת תחת "עסקאות החלף"
 CODE_GROUP = {c: g for g, spec in GROUPS.items() for c in spec["codes"]}
 SCOPES = ["all"] + list(s1.KASHRUT_RULES)
 # שדות ברמת הנייר (נלקחים מהשורה הראשונה שבה הנייר מופיע)
@@ -132,7 +139,8 @@ def main():
         index[grp] = {"label": GROUPS[grp]["label"], "count": len(rows)}
     with open(os.path.join(OUT_DIR, "index.json"), "w", encoding="utf-8") as f:
         json.dump({"generated_at": stamp, "newest_period": newest, "groups": index,
-                   "rules": {k: {"label": v["label"], "grades": v["grades"]} for k, v in s1.KASHRUT_RULES.items()},
+                   "rules": {k: {"label": v["label"], "grades": v["grades"], "held_ok": v["held_ok"], "etf_ok": v["etf_ok"]}
+                  for k, v in s1.KASHRUT_RULES.items()},
                    "funds_by_kashrut": {k: sum(1 for m in site_funds.values() if m["marks"].get(k)) for k in s1.KASHRUT_RULES},
                    "us_etf_list_loaded": etf_ok}, f, ensure_ascii=False, indent=1)
     s1.log(json.dumps(index, ensure_ascii=False))
