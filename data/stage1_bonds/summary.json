@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T11:18:53.456880+00:00",
+  "generated_at": "2026-12-01T20:16:57.610016+00:00",
   "newest_period": "2026-09",
   "asset_types": [
     "8",
@@ -11,7 +11,7 @@
     "109",
     "110"
   ],
-  "papers": 2368,
+  "papers": 2353,
   "reports_used": [
     {
       "company": "איביאי קרנות נאמנות",
@@ -65,8 +65,8 @@
     },
     {
       "company": "מיטב קרנות נאמנות",
-      "period": "2026-08",
-      "report_id": 1772830
+      "period": "2026-09",
+      "report_id": 1785985
     },
     {
       "company": "סיגמא",
@@ -108,21 +108,21 @@
     }
   ],
   "counts": {
-    "ada_ever:כן": 444,
-    "ada_ever:לא": 1924,
-    "company_heter:אין": 1436,
+    "ada_ever:כן": 440,
+    "ada_ever:לא": 1913,
+    "company_heter:אין": 1432,
     "company_heter:בעלות גוי": 3,
-    "company_heter:כללי": 179,
-    "company_heter:פרטי": 750,
-    "has_solution:?": 1263,
-    "has_solution:כן": 838,
-    "has_solution:לא": 267,
-    "match:not_in_securities_list": 1263,
-    "match:site_table": 1105
+    "company_heter:כללי": 177,
+    "company_heter:פרטי": 741,
+    "has_solution:?": 1259,
+    "has_solution:כן": 828,
+    "has_solution:לא": 266,
+    "match:not_in_securities_list": 1259,
+    "match:site_table": 1094
   },
   "funds_in_reports": 1536,
   "funds_marked": {
-    "ada": 147,
+    "ada": 146,
     "glatt": 40,
     "dvir": 95,
     "tshua": 2
