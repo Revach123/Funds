@@ -28,11 +28,13 @@ jobs:
         run: python scripts/stage1_bonds.py
       - name: Build stage 2 (stocks / options / futures exposure per fund)
         run: python scripts/stage2_derivatives.py
+      - name: Build stage 3 (ETFs and Israeli funds held in funds + kashrut of held funds)
+        run: python scripts/stage3_funds.py
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/stage1_bonds data/stage2_derivatives
+          git add data/stage1_bonds data/stage2_derivatives data/stage3_funds
           git diff --staged --quiet && echo "no changes" && exit 0
           git commit -m "stage1-bonds: refresh $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           for i in 1 2 3 4 5; do
