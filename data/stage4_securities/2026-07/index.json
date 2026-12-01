@@ -1,0 +1,111 @@
+{
+ "generated_at": "2026-12-01T11:19:18.764152+00:00",
+ "newest_period": "2026-07",
+ "groups": {
+  "bonds": {
+   "label": "אג\"ח קונצרני",
+   "count": 2366
+  },
+  "gov": {
+   "label": "אג\"ח מדינה",
+   "count": 455
+  },
+  "stocks": {
+   "label": "מניות",
+   "count": 2376
+  },
+  "etf": {
+   "label": "ETF",
+   "count": 444
+  },
+  "ilfunds": {
+   "label": "קרנות ישראליות",
+   "count": 559
+  },
+  "options": {
+   "label": "אופציות",
+   "count": 441
+  },
+  "futures": {
+   "label": "חוזים עתידיים",
+   "count": 91
+  },
+  "swaps": {
+   "label": "עסקאות החלף",
+   "count": 3307
+  },
+  "fxspot": {
+   "label": "אקדמה וספוט מט\"ח",
+   "count": 8489
+  },
+  "deposits": {
+   "label": "פיקדונות",
+   "count": 8
+  },
+  "collateral": {
+   "label": "בטחונות וריפו",
+   "count": 11
+  },
+  "other": {
+   "label": "לא נסחרים ואחר",
+   "count": 254
+  }
+ },
+ "rules": {
+  "glatt": {
+   "label": "גלאט הון",
+   "grades": {
+    "A": "הת\"ע פרטי + קיים פתרון",
+    "B": "הת\"ע פרטי"
+   },
+   "held_ok": [
+    "glatt"
+   ],
+   "etf_ok": false
+  },
+  "ada": {
+   "label": "עדה חרדית",
+   "grades": {
+    "A": "מופיע/הופיע ברשימת עדה"
+   },
+   "held_ok": [
+    "glatt",
+    "ada"
+   ],
+   "etf_ok": true
+  },
+  "tshua": {
+   "label": "תשואה כהלכה",
+   "grades": {
+    "A": "הת\"ע (פרטי/כללי) + קיים פתרון",
+    "B": "קיים הת\"ע (פרטי/כללי)"
+   },
+   "held_ok": [
+    "glatt",
+    "ada",
+    "tshua"
+   ],
+   "etf_ok": true
+  },
+  "dvir": {
+   "label": "הרב דביר",
+   "grades": {
+    "A": "קיים הת\"ע (פרטי/כללי) או מופיע/הופיע ברשימת עדה"
+   },
+   "held_ok": [
+    "glatt",
+    "ada",
+    "tshua",
+    "dvir"
+   ],
+   "etf_ok": true
+  }
+ },
+ "funds_by_kashrut": {
+  "glatt": 45,
+  "ada": 294,
+  "tshua": 17,
+  "dvir": 136
+ },
+ "us_etf_list_loaded": true
+}
