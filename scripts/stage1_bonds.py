@@ -21,7 +21,10 @@ https://revach.pages.dev/securities).
       ada_bonds_history.json     - האם הנייר נמצא / היה ברשימת עדה (+ first/last seen)
       security_to_corporate.json - ח.פ לנייר שלא ב-site_table
       security_types.json        - סוג הנייר (כשחסר ב-site_table)
- 5. פלט: data/stage1_bonds/bonds_status.csv|json + summary.json
+ 5. סימון כשרויות לכל קרן (revach/data_for_site.json: גלאט הון / עדה חרדית / תשואה כהלכה /
+    הרב דביר) ובדיקת התאמה: לכל כשרות+דרגה (KASHRUT_RULES) כל נייר מקבל עמוד fail_<כלל>
+    (ריק = עומד בכלל, אחרת סיבת החריגה), וכל קרן מסוכמת ב-funds_kashrut.json.
+ 6. פלט: data/stage1_bonds/bonds_status.csv|json + funds_kashrut.json + summary.json
 
 הכללים של היתר עסקה / פתרון לא מחושבים כאן מחדש - נלקחים כפי שהם מ-site_table
 (מקור אמת אחד = האתר).
@@ -59,6 +62,72 @@ MAX_STALE_MONTHS = int(os.environ.get("MAX_STALE_MONTHS") or 2)
 # סוגי נכס בדוח ק203: 10 = אג"ח קונצרני (בסיס), והרשימה שהוגדרה לשלב 1.
 # 12/13 (ממשלתי) מחוץ לטווח - לשינוי: עורכים כאן בלבד. שמות הקודים: k203_asset_types.py
 BOND_ASSET_TYPES = {"8", "9", "10", "11", "102", "104", "109", "110"}
+# כשרות -> (שם עמודה ב-data_for_site.json, דרגות). כל דרגה = תנאי על נייר בודד;
+# קרן מתאימה לדרגה רק אם *כל* האג"ח שלה עומדות בתנאי, אחרת - חריגה (+ רשימת הניירות החריגים).
+#   גלאט הון:     א = הת"ע "פרטי" + קיים פתרון      ב = הת"ע "פרטי"
+#   עדה:          הנייר מופיע/הופיע ברשימת עדה (דרגה אחת)
+#   תשואה כהלכה:  א = יש הת"ע (פרטי/כללי) + קיים פתרון   ב = יש הת"ע (פרטי/כללי)
+#   הרב דביר:     יש הת"ע (פרטי/כללי) (דרגה אחת)
+# "הת"ע" = heter_iska האפקטיבי של האתר (אחרי כלל "הונפקה לפני האישור").
+KASHRUT_RULES = {
+    "glatt": {"label": "גלאט הון", "column": "גלאט הון",
+              "grades": {"A": 'הת"ע פרטי + קיים פתרון', "B": 'הת"ע פרטי'}},
+    "ada": {"label": "עדה חרדית", "column": "עדה חרדית",
+            "grades": {"A": "מופיע/הופיע ברשימת עדה"}},
+    "tshua": {"label": "תשואה כהלכה", "column": "תשואה כהלכה",
+              "grades": {"A": 'הת"ע (פרטי/כללי) + קיים פתרון', "B": 'קיים הת"ע (פרטי/כללי)'}},
+    "dvir": {"label": "הרב דביר", "column": "הרב דביר",
+             "grades": {"A": 'קיים הת"ע (פרטי/כללי)'}},
+}
+HETER_OK = {"פרטי", "כללי"}
+
+
+def bond_fail_reason(row, kashrut, grade):
+    """'' אם הנייר עומד בכלל, אחרת סיבת החריגה."""
+    if row["match"] != "site_table":
+        return 'הנייר לא ברשימת האג"ח'
+    heter = row["heter_effective"]
+    if kashrut == "ada":
+        return "" if row["ada_ever"] == "כן" else "לא ברשימת עדה"
+    need_private = kashrut == "glatt"
+    if need_private:
+        if heter != "פרטי":
+            return f'הת"ע {heter or "אין"} (נדרש פרטי)'
+    elif heter not in HETER_OK:
+        return f'אין הת"ע ({heter or "אין"})'
+    if grade == "A" and kashrut in ("glatt", "tshua") and row["has_solution"] != "כן":
+        return "אין פתרון"
+    return ""
+
+
+def rule_keys():
+    return [f"{k}_{g}" for k, v in KASHRUT_RULES.items() for g in v["grades"]]
+
+
+def load_site_funds():
+    """{מספר קרן: {שם, מנהל, סוג, כשרויות}} מ-revach/data_for_site.json (פורמט {v,c})."""
+    if REVACH_DATA_DIR:
+        with open(os.path.join(REVACH_DATA_DIR, "..", "data_for_site.json"), encoding="utf-8") as f:
+            rows = json.load(f)
+    else:
+        url = os.environ.get("REVACH_SITE_URL") or REVACH_BASE_URL.rsplit("/data", 1)[0] + "/data_for_site.json"
+        r = requests.get(url, timeout=120, headers={"user-agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        rows = r.json()
+    out = {}
+    v = lambda row, k: (row.get(k) or {}).get("v", "").strip()  # noqa: E731
+    for row in rows:
+        fid = v(row, "מספר קרן")
+        if not fid:
+            continue
+        out[fid] = {
+            "name": v(row, "שם קרן"), "manager": v(row, "מנהל קרן"), "kind": v(row, "סוג"),
+            "marks": {k: bool(v(row, spec["column"])) for k, spec in KASHRUT_RULES.items()},
+            "kosher": v(row, "כשר"),
+        }
+    return out
+
+
 REVACH_FILES = {
     "site": "securities/site_table.json",
     "ada": "securities/ada_bonds_history.json",
@@ -133,7 +202,7 @@ def collect_holdings():
     best = latest_canonical_reports()
     newest = max(p for p, _ in best.values())
     files = index_report_files()
-    papers = {}
+    papers, funds = {}, {}
     used, skipped = [], []
     for company, (period, rid) in sorted(best.items()):
         if months_between(period, newest) > MAX_STALE_MONTHS:
@@ -158,13 +227,16 @@ def collect_holdings():
                 "asset_types": set(), "funds": set(), "managers": set(), "value_ils": 0.0})
             p["asset_types"].add(r[i_type])
             p["funds"].add(r[i_fund])
+            fd = funds.setdefault(r[i_fund], {"name": r[c.index("שם קרן")], "manager": company,
+                                              "period": period, "bonds": {}})
+            fd["bonds"][ident] = fd["bonds"].get(ident, 0.0) + to_float(r[i_val])
             p["managers"].add(company)
             p["value_ils"] += to_float(r[i_val])
-    return newest, papers, used, skipped
+    return newest, papers, funds, used, skipped
 
 
 def main():
-    newest, papers, used, skipped = collect_holdings()
+    newest, papers, funds, used, skipped = collect_holdings()
     log(f"תקופה עדכנית: {newest}; חברות בשימוש: {len(used)}; דולגו (ישנות): {len(skipped)}; "
         f"ניירות ייחודיים: {len(papers)}")
 
@@ -233,7 +305,41 @@ def main():
             "managers": ",".join(sorted(p["managers"])),
             "total_value_ils": round(p["value_ils"], 2),
         })
+    # --- כשרויות: סימון לכל קרן + בדיקת התאמה ---
+    site_funds = load_site_funds()
+    keys = rule_keys()
+    by_ident = {r["ident"]: r for r in out}
+    for r in out:
+        for k, spec in KASHRUT_RULES.items():
+            for g in spec["grades"]:
+                r[f"fail_{k}_{g}"] = bond_fail_reason(r, k, g)
+        marks = defaultdict(int)
+        for fid in papers[r["ident"]]["funds"]:
+            for k, on in (site_funds.get(fid, {}).get("marks") or {}).items():
+                if on:
+                    marks[k] += 1
+        # קרנות מסומנות בכל כשרות שמחזיקות את הנייר (לסינון הרשימה המלאה לפי כשרות הקרן)
+        r["fund_kashrut"] = ",".join(k for k in KASHRUT_RULES if marks.get(k))
     out.sort(key=lambda r: (-r["total_value_ils"], r["name"]))
+
+    fund_rows = []
+    for fid, fd in sorted(funds.items()):
+        meta = site_funds.get(fid, {})
+        res = {}
+        for key in keys:
+            fails = [(i, by_ident[i][f"fail_{key.split('_')[0]}_{key.split('_')[1]}"]) for i in fd["bonds"]]
+            fails = [(i, why) for i, why in fails if why]
+            res[key] = {"fail": len(fails),
+                        "fail_value": round(sum(fd["bonds"][i] for i, _ in fails), 2)}
+        fund_rows.append({
+            "id": fid, "name": meta.get("name") or fd["name"], "manager": meta.get("manager") or fd["manager"],
+            "company": fd["manager"], "kind": meta.get("kind", ""), "kosher": meta.get("kosher", ""),
+            "in_site": bool(meta), "period": fd["period"],
+            "marks": [k for k in KASHRUT_RULES if (meta.get("marks") or {}).get(k)],
+            "n_bonds": len(fd["bonds"]), "bonds_value": round(sum(fd["bonds"].values()), 2),
+            "bonds": {i: round(v, 2) for i, v in fd["bonds"].items()},
+            "res": res,
+        })
 
     os.makedirs(OUT_DIR, exist_ok=True)
     cols = list(out[0].keys()) if out else []
@@ -249,11 +355,21 @@ def main():
         counts["company_heter:" + r["company_heter"]] += 1
         counts["ada_ever:" + r["ada_ever"]] += 1
         counts["has_solution:" + (r["has_solution"] or "?")] += 1
+    with open(os.path.join(OUT_DIR, "funds_kashrut.json"), "w", encoding="utf-8") as f:
+        json.dump({"generated_at": datetime.now(timezone.utc).isoformat(), "newest_period": newest,
+                   "rules": {k: {"label": v["label"], "grades": v["grades"]} for k, v in KASHRUT_RULES.items()},
+                   "funds": fund_rows}, f, ensure_ascii=False, separators=(",", ":"))
+    marked = defaultdict(int)
+    for fr in fund_rows:
+        for k in fr["marks"]:
+            marked[k] += 1
     summary = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "newest_period": newest, "asset_types": sorted(BOND_ASSET_TYPES, key=int),
         "papers": len(out), "reports_used": used, "companies_skipped_stale": skipped,
         "counts": dict(sorted(counts.items())),
+        "funds_in_reports": len(fund_rows), "funds_marked": dict(marked),
+        "funds_not_in_site": sum(1 for fr in fund_rows if not fr["in_site"]),
     }
     with open(os.path.join(OUT_DIR, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
