@@ -126,6 +126,7 @@ def load_site_funds():
             "name": v(row, "שם קרן"), "manager": v(row, "מנהל קרן"), "kind": v(row, "סוג"),
             "marks": {k: bool(v(row, spec["column"])) for k, spec in KASHRUT_RULES.items()},
             "kosher": v(row, "כשר"), "isin": v(row, "ISIN"),
+            "class1": v(row, "סיווג ראשי"), "class2": v(row, "סיווג משני"), "branch": v(row, "ענף"),
         }
     return out
 
