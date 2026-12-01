@@ -176,15 +176,24 @@ def months_between(a, b):
     return (by - ay) * 12 + (bm - am)
 
 
+PERIOD = os.environ.get("PERIOD")        # תקופה ספציפית (YYYY-MM) במקום "העדכנית"; ר' build_periods.py
+
+
 def latest_canonical_reports():
-    """{company: (period, report_id)} - הדוח הקנוני של התקופה האחרונה לכל חברה."""
+    """{company: (period, report_id)} - הדוח הקנוני של התקופה האחרונה לכל חברה.
+    עם PERIOD: רק דוחות של התקופה הזו בדיוק (חברה בלי דוח לתקופה - לא מופיעה)."""
     with open(CANONICAL_PATH, encoding="utf-8") as f:
         canon = json.load(f)
     best = {}
     for key, ent in canon.items():
         company, period = key.rsplit("|", 1)
-        if company not in best or period > best[company][0]:
+        if PERIOD:
+            if period == PERIOD:
+                best[company] = (period, ent["canonical_id"])
+        elif company not in best or period > best[company][0]:
             best[company] = (period, ent["canonical_id"])
+    if not best:
+        raise SystemExit(f"אין דוחות לתקופה {PERIOD}")
     return best
 
 

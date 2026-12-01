@@ -7,6 +7,11 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      history_months:
+        description: "How many previous months to build for the pages"
+        required: false
+        default: "12"
 permissions:
   contents: write
 concurrency:
@@ -34,11 +39,15 @@ jobs:
         run: python scripts/stage4_securities.py
       - name: Build stage 5 (per-fund summary)
         run: python scripts/stage5_fund_summary.py
+      - name: Build previous months (selectable in the pages)
+        env:
+          HISTORY_MONTHS: ${{ inputs.history_months || '12' }}
+        run: python scripts/build_periods.py
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/stage1_bonds data/stage2_derivatives data/stage3_funds data/stage4_securities data/stage5_fund_summary
+          git add data/stage1_bonds data/stage2_derivatives data/stage3_funds data/stage4_securities data/stage5_fund_summary data/periods.json
           git diff --staged --quiet && echo "no changes" && exit 0
           git commit -m "stage1-bonds: refresh $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           for i in 1 2 3 4 5; do
