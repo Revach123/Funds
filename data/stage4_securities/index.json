@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T10:58:11.055359+00:00",
+ "generated_at": "2026-12-01T11:12:05.033708+00:00",
  "newest_period": "2026-09",
  "groups": {
   "bonds": {
@@ -20,7 +20,7 @@
   },
   "ilfunds": {
    "label": "קרנות ישראליות",
-   "count": 600
+   "count": 564
   },
   "options": {
    "label": "אופציות",
@@ -29,6 +29,26 @@
   "futures": {
    "label": "חוזים עתידיים",
    "count": 126
+  },
+  "swaps": {
+   "label": "עסקאות החלף",
+   "count": 2830
+  },
+  "fxspot": {
+   "label": "אקדמה וספוט מט\"ח",
+   "count": 8960
+  },
+  "deposits": {
+   "label": "פיקדונות",
+   "count": 7
+  },
+  "collateral": {
+   "label": "בטחונות וריפו",
+   "count": 11
+  },
+  "other": {
+   "label": "לא נסחרים ואחר",
+   "count": 267
   }
  },
  "rules": {
@@ -37,26 +57,45 @@
    "grades": {
     "A": "הת\"ע פרטי + קיים פתרון",
     "B": "הת\"ע פרטי"
-   }
+   },
+   "held_ok": [
+    "glatt"
+   ],
+   "etf_ok": false
   },
   "ada": {
    "label": "עדה חרדית",
    "grades": {
     "A": "מופיע/הופיע ברשימת עדה"
-   }
+   },
+   "held_ok": [
+    "glatt",
+    "ada"
+   ],
+   "etf_ok": true
   },
   "tshua": {
    "label": "תשואה כהלכה",
    "grades": {
     "A": "הת\"ע (פרטי/כללי) + קיים פתרון",
     "B": "קיים הת\"ע (פרטי/כללי)"
-   }
+   },
+   "held_ok": [
+    "glatt",
+    "ada",
+    "tshua"
+   ],
+   "etf_ok": true
   },
   "dvir": {
    "label": "הרב דביר",
    "grades": {
     "A": "קיים הת\"ע (פרטי/כללי) או מופיע/הופיע ברשימת עדה"
-   }
+   },
+   "held_ok": [
+    "dvir"
+   ],
+   "etf_ok": false
   }
  },
  "funds_by_kashrut": {
