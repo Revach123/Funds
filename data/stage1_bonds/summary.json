@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T01:51:46.585199+00:00",
+  "generated_at": "2026-12-03T01:27:25.957335+00:00",
   "newest_period": "2026-09",
   "asset_types": [
     "8",
@@ -108,8 +108,8 @@
     }
   ],
   "counts": {
-    "ada_ever:כן": 440,
-    "ada_ever:לא": 1913,
+    "ada_ever:כן": 442,
+    "ada_ever:לא": 1911,
     "company_heter:אין": 1432,
     "company_heter:בעלות גוי": 3,
     "company_heter:כללי": 180,
@@ -127,5 +127,5 @@
     "dvir": 95,
     "tshua": 2
   },
-  "funds_not_in_site": 2
+  "funds_not_in_site": 4
 }
