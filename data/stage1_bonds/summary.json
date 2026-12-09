@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T03:36:50.795968+00:00",
+  "generated_at": "2026-12-09T15:52:00.131710+00:00",
   "newest_period": "2026-09",
   "asset_types": [
     "8",
@@ -122,7 +122,7 @@
   },
   "funds_in_reports": 1536,
   "funds_marked": {
-    "ada": 146,
+    "ada": 147,
     "glatt": 40,
     "dvir": 95,
     "tshua": 2
