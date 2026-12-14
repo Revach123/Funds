@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T07:35:05.063748+00:00",
+  "generated_at": "2026-12-14T18:17:23.669915+00:00",
   "newest_period": "2026-09",
   "asset_types": [
     "8",
@@ -108,17 +108,17 @@
     }
   ],
   "counts": {
-    "ada_ever:כן": 442,
-    "ada_ever:לא": 1911,
-    "company_heter:אין": 1432,
+    "ada_ever:כן": 568,
+    "ada_ever:לא": 1785,
+    "company_heter:אין": 1423,
     "company_heter:בעלות גוי": 3,
     "company_heter:כללי": 180,
-    "company_heter:פרטי": 738,
-    "has_solution:?": 1259,
-    "has_solution:כן": 828,
-    "has_solution:לא": 266,
-    "match:not_in_securities_list": 1259,
-    "match:site_table": 1094
+    "company_heter:פרטי": 747,
+    "has_solution:?": 1257,
+    "has_solution:כן": 829,
+    "has_solution:לא": 267,
+    "match:not_in_securities_list": 1257,
+    "match:site_table": 1096
   },
   "funds_in_reports": 1536,
   "funds_marked": {
