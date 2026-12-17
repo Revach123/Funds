@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T09:07:58.058440+00:00",
+  "generated_at": "2026-12-17T12:45:04.597835+00:00",
   "newest_period": "2026-09",
   "asset_types": [
     "8",
@@ -127,5 +127,5 @@
     "dvir": 95,
     "tshua": 2
   },
-  "funds_not_in_site": 4
+  "funds_not_in_site": 5
 }
