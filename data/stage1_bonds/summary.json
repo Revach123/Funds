@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T05:19:36.077563+00:00",
-  "newest_period": "2026-09",
+  "generated_at": "2026-12-26T09:19:42.564267+00:00",
+  "newest_period": "2026-10",
   "asset_types": [
     "8",
     "9",
@@ -11,7 +11,7 @@
     "109",
     "110"
   ],
-  "papers": 2353,
+  "papers": 2363,
   "reports_used": [
     {
       "company": "איביאי קרנות נאמנות",
@@ -70,8 +70,8 @@
     },
     {
       "company": "סיגמא",
-      "period": "2026-09",
-      "report_id": 1775582
+      "period": "2026-10",
+      "report_id": 1780993
     },
     {
       "company": "פורסט",
@@ -108,19 +108,19 @@
     }
   ],
   "counts": {
-    "ada_ever:כן": 568,
-    "ada_ever:לא": 1785,
+    "ada_ever:כן": 569,
+    "ada_ever:לא": 1794,
     "company_heter:אין": 1423,
     "company_heter:בעלות גוי": 3,
-    "company_heter:כללי": 180,
-    "company_heter:פרטי": 747,
-    "has_solution:?": 1257,
-    "has_solution:כן": 829,
-    "has_solution:לא": 267,
-    "match:not_in_securities_list": 1257,
-    "match:site_table": 1096
+    "company_heter:כללי": 181,
+    "company_heter:פרטי": 756,
+    "has_solution:?": 1256,
+    "has_solution:כן": 839,
+    "has_solution:לא": 268,
+    "match:not_in_securities_list": 1256,
+    "match:site_table": 1107
   },
-  "funds_in_reports": 1536,
+  "funds_in_reports": 1534,
   "funds_marked": {
     "ada": 147,
     "glatt": 40,

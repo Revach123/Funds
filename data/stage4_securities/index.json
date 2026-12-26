@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-26T05:19:43.494876+00:00",
- "newest_period": "2026-09",
+ "generated_at": "2026-12-26T09:19:52.328658+00:00",
+ "newest_period": "2026-10",
  "groups": {
   "bonds": {
    "label": "אג\"ח קונצרני",
-   "count": 2355
+   "count": 2365
   },
   "gov": {
    "label": "אג\"ח מדינה",
-   "count": 458
+   "count": 460
   },
   "stocks": {
    "label": "מניות",
-   "count": 2370
+   "count": 2369
   },
   "etf": {
    "label": "ETF",
@@ -24,7 +24,7 @@
   },
   "options": {
    "label": "אופציות",
-   "count": 373
+   "count": 408
   },
   "futures": {
    "label": "חוזים עתידיים",
