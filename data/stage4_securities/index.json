@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T12:57:31.675091+00:00",
+ "generated_at": "2026-12-27T22:03:08.204263+00:00",
  "newest_period": "2026-10",
  "groups": {
   "bonds": {
@@ -103,7 +103,7 @@
  },
  "funds_by_kashrut": {
   "glatt": 45,
-  "ada": 298,
+  "ada": 302,
   "tshua": 17,
   "dvir": 136
  },
