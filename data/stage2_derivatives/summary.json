@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-27T05:05:38.029865+00:00",
+  "generated_at": "2026-12-27T09:44:18.058542+00:00",
   "newest_period": "2026-10",
-  "positions": 2881,
+  "positions": 2884,
   "funds_total": 2517,
   "funds_with_options": 448,
-  "funds_with_futures": 403,
-  "funds_with_gov": 1597,
-  "funds_with_stocks": 1033,
+  "funds_with_futures": 401,
+  "funds_with_gov": 1598,
+  "funds_with_stocks": 1034,
   "positions_by_class": {
-    "future:אג\"ח": 170,
+    "future:אג\"ח": 161,
     "future:מט\"ח": 27,
-    "future:מניות": 372,
+    "future:מניות": 375,
     "future:סחורות": 51,
     "option:אחר": 35,
-    "option:מדד/ETF": 584,
-    "option:מט\"ח": 204,
-    "option:מניות": 1438
+    "option:מדד/ETF": 606,
+    "option:מט\"ח": 202,
+    "option:מניות": 1427
   },
   "us_etf_list_loaded": true
 }
