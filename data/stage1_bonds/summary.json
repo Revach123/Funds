@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T05:38:17.775946+00:00",
+  "generated_at": "2026-12-28T10:43:17.513418+00:00",
   "newest_period": "2026-10",
   "asset_types": [
     "8",
@@ -25,8 +25,8 @@
     },
     {
       "company": "אילים קרנות",
-      "period": "2026-09",
-      "report_id": 1775463
+      "period": "2026-10",
+      "report_id": 1780964
     },
     {
       "company": "אלטשולר-שחם קרנות",
@@ -40,8 +40,8 @@
     },
     {
       "company": "ברק",
-      "period": "2026-09",
-      "report_id": 1775585
+      "period": "2026-10",
+      "report_id": 1780989
     },
     {
       "company": "הראל",
@@ -85,8 +85,8 @@
     },
     {
       "company": "תמיר פישמן",
-      "period": "2026-09",
-      "report_id": 1775238
+      "period": "2026-10",
+      "report_id": 1780987
     }
   ],
   "companies_skipped_stale": [

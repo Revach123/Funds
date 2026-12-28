@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T05:38:27.689307+00:00",
+ "generated_at": "2026-12-28T10:43:25.425423+00:00",
  "newest_period": "2026-10",
  "groups": {
   "bonds": {
@@ -12,11 +12,11 @@
   },
   "stocks": {
    "label": "מניות",
-   "count": 2365
+   "count": 2366
   },
   "etf": {
    "label": "ETF",
-   "count": 474
+   "count": 471
   },
   "ilfunds": {
    "label": "קרנות ישראליות",
@@ -28,7 +28,7 @@
   },
   "futures": {
    "label": "חוזים עתידיים",
-   "count": 111
+   "count": 113
   },
   "swaps": {
    "label": "עסקאות החלף",
@@ -36,7 +36,7 @@
   },
   "fxspot": {
    "label": "אקדמה וספוט מט\"ח",
-   "count": 9087
+   "count": 9086
   },
   "deposits": {
    "label": "פיקדונות",
