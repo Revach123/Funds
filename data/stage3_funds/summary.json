@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-30T05:44:28.434199+00:00",
+  "generated_at": "2026-12-30T10:11:46.496753+00:00",
   "newest_period": "2026-10",
-  "holdings": 9090,
+  "holdings": 9084,
   "by_group_total_and_found": {
     "ilfunds": [
-      6953,
-      6910
+      6974,
+      6926
     ],
     "etf": [
-      2137,
-      60
+      2110,
+      58
     ]
   },
-  "holders_with_etf": 570,
+  "holders_with_etf": 569,
   "holders_with_ilfunds": 857
 }

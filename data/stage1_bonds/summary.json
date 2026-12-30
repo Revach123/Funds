@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:44:23.259556+00:00",
+  "generated_at": "2026-12-30T10:11:41.411408+00:00",
   "newest_period": "2026-10",
   "asset_types": [
     "8",
@@ -11,17 +11,17 @@
     "109",
     "110"
   ],
-  "papers": 2365,
+  "papers": 2364,
   "reports_used": [
     {
       "company": "איביאי קרנות נאמנות",
-      "period": "2026-08",
-      "report_id": 1772884
+      "period": "2026-10",
+      "report_id": 1781217
     },
     {
       "company": "איילון",
-      "period": "2026-09",
-      "report_id": 1776289
+      "period": "2026-10",
+      "report_id": 1781489
     },
     {
       "company": "אילים קרנות",
@@ -45,13 +45,13 @@
     },
     {
       "company": "הראל",
-      "period": "2026-09",
-      "report_id": 1779122
+      "period": "2026-10",
+      "report_id": 1781214
     },
     {
       "company": "ילין לפידות",
-      "period": "2026-09",
-      "report_id": 1776291
+      "period": "2026-10",
+      "report_id": 1781466
     },
     {
       "company": "מגדל",
@@ -65,8 +65,8 @@
     },
     {
       "company": "מיטב קרנות נאמנות",
-      "period": "2026-09",
-      "report_id": 1785985
+      "period": "2026-10",
+      "report_id": 1781510
     },
     {
       "company": "סיגמא",
@@ -108,23 +108,23 @@
     }
   ],
   "counts": {
-    "ada_ever:כן": 578,
-    "ada_ever:לא": 1787,
-    "company_heter:אין": 1417,
+    "ada_ever:כן": 573,
+    "ada_ever:לא": 1791,
+    "company_heter:אין": 1426,
     "company_heter:בעלות גוי": 3,
-    "company_heter:כללי": 182,
-    "company_heter:פרטי": 763,
-    "has_solution:?": 1248,
-    "has_solution:כן": 847,
-    "has_solution:לא": 270,
-    "match:not_in_securities_list": 1248,
-    "match:site_table": 1117
+    "company_heter:כללי": 181,
+    "company_heter:פרטי": 754,
+    "has_solution:?": 1258,
+    "has_solution:כן": 838,
+    "has_solution:לא": 268,
+    "match:not_in_securities_list": 1258,
+    "match:site_table": 1106
   },
-  "funds_in_reports": 1534,
+  "funds_in_reports": 1541,
   "funds_marked": {
     "ada": 151,
     "glatt": 40,
-    "dvir": 95,
+    "dvir": 96,
     "tshua": 2
   },
   "funds_not_in_site": 5
