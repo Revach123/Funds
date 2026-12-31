@@ -1,22 +1,22 @@
 {
- "generated_at": "2026-12-31T05:46:10.339937+00:00",
+ "generated_at": "2026-12-31T10:04:27.305691+00:00",
  "newest_period": "2026-10",
  "groups": {
   "bonds": {
    "label": "אג\"ח קונצרני",
-   "count": 2366
+   "count": 2356
   },
   "gov": {
    "label": "אג\"ח מדינה",
-   "count": 459
+   "count": 454
   },
   "stocks": {
    "label": "מניות",
-   "count": 2343
+   "count": 2338
   },
   "etf": {
    "label": "ETF",
-   "count": 466
+   "count": 467
   },
   "ilfunds": {
    "label": "קרנות ישראליות",
@@ -24,19 +24,19 @@
   },
   "options": {
    "label": "אופציות",
-   "count": 432
+   "count": 405
   },
   "futures": {
    "label": "חוזים עתידיים",
-   "count": 94
+   "count": 92
   },
   "swaps": {
    "label": "עסקאות החלף",
-   "count": 3093
+   "count": 3159
   },
   "fxspot": {
    "label": "אקדמה וספוט מט\"ח",
-   "count": 9672
+   "count": 9624
   },
   "deposits": {
    "label": "פיקדונות",
@@ -48,7 +48,7 @@
   },
   "other": {
    "label": "לא נסחרים ואחר",
-   "count": 266
+   "count": 265
   }
  },
  "rules": {

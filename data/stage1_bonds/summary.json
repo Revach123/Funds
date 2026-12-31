@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T05:46:00.860840+00:00",
+  "generated_at": "2026-12-31T10:04:20.046457+00:00",
   "newest_period": "2026-10",
   "asset_types": [
     "8",
@@ -11,7 +11,7 @@
     "109",
     "110"
   ],
-  "papers": 2364,
+  "papers": 2354,
   "reports_used": [
     {
       "company": "איביאי קרנות נאמנות",
@@ -30,8 +30,8 @@
     },
     {
       "company": "אלטשולר-שחם קרנות",
-      "period": "2026-09",
-      "report_id": 1778014
+      "period": "2026-10",
+      "report_id": 1781546
     },
     {
       "company": "אנליסט",
@@ -56,12 +56,12 @@
     {
       "company": "מגדל",
       "period": "2026-10",
-      "report_id": 1780933
+      "report_id": 1781412
     },
     {
       "company": "מור קרנות",
-      "period": "2026-09",
-      "report_id": 1776295
+      "period": "2026-10",
+      "report_id": 1781394
     },
     {
       "company": "מיטב קרנות נאמנות",
@@ -75,8 +75,8 @@
     },
     {
       "company": "פורסט",
-      "period": "2026-09",
-      "report_id": 1775600
+      "period": "2026-10",
+      "report_id": 1781294
     },
     {
       "company": "קסם",
@@ -108,19 +108,19 @@
     }
   ],
   "counts": {
-    "ada_ever:כן": 573,
-    "ada_ever:לא": 1791,
-    "company_heter:אין": 1426,
+    "ada_ever:כן": 571,
+    "ada_ever:לא": 1783,
+    "company_heter:אין": 1421,
     "company_heter:בעלות גוי": 3,
-    "company_heter:כללי": 181,
-    "company_heter:פרטי": 754,
-    "has_solution:?": 1258,
-    "has_solution:כן": 838,
-    "has_solution:לא": 268,
-    "match:not_in_securities_list": 1258,
-    "match:site_table": 1106
+    "company_heter:כללי": 178,
+    "company_heter:פרטי": 752,
+    "has_solution:?": 1253,
+    "has_solution:כן": 836,
+    "has_solution:לא": 265,
+    "match:not_in_securities_list": 1253,
+    "match:site_table": 1101
   },
-  "funds_in_reports": 1541,
+  "funds_in_reports": 1540,
   "funds_marked": {
     "ada": 151,
     "glatt": 40,
